@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX ARCHIVE — Efsanevi Motorsporları Arşivi</title>
+  <meta name="description" content="Grup B ralli canavarları, DTM şampiyonları, Le Mans prototipleri ve JDM ikonlarının tarihçesi, teknik verileri ve interaktif arşivi." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <!-- Custom Styles (Separate CSS Layer) -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/book.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       ROW 1: MENU (4 LEFT | CENTER LOGO | 4 RIGHT) + 8-SLIDE CAROUSEL
+       ====================================================================== -->
+  <header class="site-row hero-row" id="top">
+    <nav class="apex-navbar" aria-label="Ana navigasyon">
+      <div class="nav-grid">
+        <!-- Mobile menu button -->
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-label="Menüyü aç">
+          <i class="bi bi-list"></i>
+        </button>
+
+        <!-- Left 4 Buttons -->
+        <div class="nav-group nav-group-left">
+          <a href="html/araclar.html" class="nav-btn-link">Arşiv</a>
+          <a href="html/araclar.html?cat=groupb" class="nav-btn-link">Ralli</a>
+          <a href="html/araclar.html?cat=gt1" class="nav-btn-link">GT &amp; Le Mans</a>
+          <a href="html/araclar.html?cat=dtm" class="nav-btn-link">DTM</a>
+        </div>
+
+        <!-- Center Logo -->
+        <a href="index.html" class="nav-brand" aria-label="APEX ARCHIVE Ana Sayfa">
+          <img src="assets/logo.svg" alt="APEX ARCHIVE Logo" />
+          <span class="nav-brand-text">APEX ARCHIVE</span>
+        </a>
+
+        <!-- Right 4 Buttons -->
+        <div class="nav-group nav-group-right">
+          <a href="html/tarihce.html" class="nav-btn-link">Tarihçe</a>
+          <a href="#book-section" class="nav-btn-link">Kitap</a>
+          <a href="html/surumler.html" class="nav-btn-link">Sürümler</a>
+          <a href="#paddock-club" class="nav-btn-link">Kulüp</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Fullscreen Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <button class="mobile-drawer-close" id="mobileDrawerClose" type="button" aria-label="Menüyü kapat">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <a href="html/araclar.html" class="nav-btn-link">Arşiv</a>
+      <a href="html/araclar.html?cat=groupb" class="nav-btn-link">Ralli</a>
+      <a href="html/araclar.html?cat=gt1" class="nav-btn-link">GT &amp; Le Mans</a>
+      <a href="html/araclar.html?cat=dtm" class="nav-btn-link">DTM</a>
+      <a href="html/tarihce.html" class="nav-btn-link">Tarihçe</a>
+      <a href="#book-section" class="nav-btn-link">Kitap</a>
+      <a href="html/surumler.html" class="nav-btn-link">Sürümler</a>
+      <a href="#paddock-club" class="nav-btn-link">Kulüp</a>
+    </div>
+
+    <!-- 8-Slide Hero Carousel with 8 Progress Bars -->
+    <div class="hero-carousel" id="heroCarousel">
+      <div id="carouselSlides"></div>
+      <div class="carousel-progress-wrap" id="carouselProgress" aria-label="Slayt ilerleme çubukları"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         ROW 2: 1 LEFT BUTTON | 5 RIGHT BUTTONS + MINI ICON GRID + VIEW ALL
+         ====================================================================== -->
+    <section class="site-row container reveal" id="garage-row">
+      <div class="garage-row-header">
+        <!-- Far Left: 1 Main Button -->
+        <button type="button" class="filter-pill-btn garage-primary-btn active" data-garage-filter="all">
+          <i class="bi bi-grid-3x3-gap me-1"></i> Tüm Efsaneler (20)
+        </button>
+
+        <!-- Far Right: 5 Category Buttons -->
+        <div class="garage-filter-right">
+          <button type="button" class="filter-pill-btn" data-garage-filter="groupb">Grup B</button>
+          <button type="button" class="filter-pill-btn" data-garage-filter="wrc">WRC Ralli</button>
+          <button type="button" class="filter-pill-btn" data-garage-filter="dtm">DTM &amp; Touring</button>
+          <button type="button" class="filter-pill-btn" data-garage-filter="gt1">GT1 &amp; Le Mans</button>
+          <button type="button" class="filter-pill-btn" data-garage-filter="jdm">JDM İkonları</button>
+        </div>
+      </div>
+
+      <!-- Compact Square Images + Short Captions (Injected via js/main.js) -->
+      <div class="mini-tiles-grid" id="miniTilesGrid"></div>
+
+      <!-- Centered View All Button -->
+      <div class="text-center">
+        <a href="html/araclar.html" class="btn-apex">
+          View All <i class="bi bi-arrow-right"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ROW 3: TRACK BACKGROUND | DRIVER LEFT | CAR + EXPLORE + 6 BUTTONS RIGHT
+         ====================================================================== -->
+    <section class="site-row track-stage reveal" id="track-showcase">
+      <img
+        src="assets/images/track-bg.jpg"
+        alt="Nürburgring yarış pisti atmosferik arkaplan"
+        class="track-stage-bg"
+        onerror="imgErrorHandler(this, 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Nuerburgring_Nordschleife_2007.jpg/1280px-Nuerburgring_Nordschleife_2007.jpg')"
+      />
+      <div class="track-stage-overlay"></div>
+
+      <div class="container track-stage-inner">
+        <div class="row align-items-center g-5">
+          <!-- Left: Racing Pilot Portrait inside track background -->
+          <div class="col-lg-5">
+            <div class="driver-showcase">
+              <div class="driver-portrait-frame">
+                <img
+                  src="assets/images/race-driver.jpg"
+                  alt="Yarış Pilotu Portresi"
+                  onerror="imgErrorHandler(this, 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Walter_R%C3%B6hrl_2019.jpg/800px-Walter_R%C3%B6hrl_2019.jpg')"
+                />
+                <div class="driver-caption">
+                  <div class="driver-caption-role" id="stageDriverRole">2× WRC Şampiyonu · Pikes Peak Rekortmeni</div>
+                  <div class="driver-caption-name" id="stageDriverName">Walter Röhrl</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Vehicle Image + Explore Button + 6 Selector Buttons -->
+          <div class="col-lg-7">
+            <div class="stage-car-panel">
+              <div class="stage-car-image-wrap">
+                <span class="stage-car-chip" id="stageCarChip">GT1 &amp; Le Mans · 2001</span>
+                <img
+                  id="stageCarImg"
+                  src="assets/images/bmw-e46-m3-gtr.jpg"
+                  alt="BMW E46 M3 GTR"
+                />
+              </div>
+
+              <div class="stage-car-info">
+                <h2 class="stage-car-title" id="stageCarTitle">BMW E46 M3 GTR</h2>
+                <p class="stage-car-spec mb-0" id="stageCarSpec">4.0L Doğal Emişli P60B40 V8 · 444 HP · 1.100 kg</p>
+              </div>
+
+              <a href="html/detay.html?id=bmw-e46-m3-gtr" id="stageExploreBtn" class="btn-apex btn-apex-solid">
+                Explore <i class="bi bi-arrow-up-right"></i>
+              </a>
+
+              <!-- 6 Dynamic Selector Buttons -->
+              <div class="stage-selector-grid" id="stageSelectors" aria-label="Öne çıkan 6 araç seçicisi"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ROW 4: LARGE SQUARE IMAGE LEFT | HEADING + TEXT + VIEW BUTTON RIGHT
+         ====================================================================== -->
+    <section class="site-row container reveal" id="spotlight-row">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="spotlight-image-box">
+            <img
+              src="assets/images/audi-quattro-s1-e2.jpg"
+              alt="Audi Sport Quattro S1 E2 Grup B Efsanesi"
+              onerror="imgErrorHandler(this, 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Audi_Sport_quattro_S1_E2_%281985%29.jpg/1280px-Audi_Sport_quattro_S1_E2_%281985%29.jpg')"
+            />
+            <div class="spotlight-tag">Özel Dosya · 1985</div>
+          </div>
+        </div>
+
+        <div class="col-lg-6 ps-lg-4">
+          <div class="eyebrow mb-2">Arşivden Seçki · Grup B</div>
+          <h2 class="section-heading mb-3">Audi Sport Quattro S1 E2:<br />Fizik Kurallarına Meydan Okumak</h2>
+          <p class="text-secondary fs-6 mb-0">
+            1985 sezonunda toprak etaplara inen Sport Quattro S1 E2, kısaltılmış şasisi, rüzgar tünelinde doğan
+            devasa aerodinamik kanatları ve bagajdaki soğutma mimarisiyle ralli tarihinin gördüğü en radikal makine oldu.
+            Anti-lag sistemli 5 silindirli turbo motorunun alevleri ve sesi, 40 yılı aşkın süredir tüm dünyada yankılanmaya devam ediyor.
+          </p>
+
+          <div class="spotlight-specs-strip">
+            <div>
+              <div class="spec-mini-label">Motor Mimarisi</div>
+              <div class="spec-mini-val">2.1L Turbo Sıralı-5</div>
+            </div>
+            <div>
+              <div class="spec-mini-label">Güç Çıkışı</div>
+              <div class="spec-mini-val">590 HP @ 8.000 d/d</div>
+            </div>
+            <div>
+              <div class="spec-mini-label">Ağırlık</div>
+              <div class="spec-mini-val">1.090 kg</div>
+            </div>
+            <div>
+              <div class="spec-mini-label">0–100 km/s (Toprak)</div>
+              <div class="spec-mini-val">3.1 Saniye</div>
+            </div>
+          </div>
+
+          <a href="html/detay.html?id=audi-quattro-s1-e2" class="btn-apex">
+            View <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ROW 5: CENTERED HEADING/SUBHEAD + INTERACTIVE 3D FLIP BOOK
+         ====================================================================== -->
+    <section class="site-row container reveal" id="book-section">
+      <div class="text-center mb-2">
+        <div class="eyebrow mb-2">İnteraktif Arşiv</div>
+        <h2 class="section-heading mb-2">Motorsporları Kroniği</h2>
+        <p class="section-subhead">
+          Ok tuşlarına basarak sayfaları çevirin; Grup B'den Le Mans prototiplerine uzanan efsanevi dönemleri keşfedin.
+        </p>
+      </div>
+
+      <div class="book-stage">
+        <!-- Left Arrow -->
+        <button type="button" class="book-arrow-btn d-none d-lg-inline-flex" id="bookPrevBtn" aria-label="Önceki sayfa">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <!-- Hardcover Open Book -->
+        <div class="book-shell">
+          <div class="book-spread" id="bookSpread">
+            <!-- Left Page: Heading + Text + Learn More / Thin Line / View All -->
+            <div class="book-page book-page-left">
+              <div>
+                <div class="book-chapter-num" id="bookChapterNum">BÖLÜM 01 · 1982 – 1986</div>
+                <h3 class="book-page-title" id="bookPageTitle">Grup B: Kuralsızlığın Altın Çağı</h3>
+                <p class="book-page-text" id="bookPageText">
+                  Ralli dünyasının en cesur ve en vahşi dönemi. Üreticilerin yalnızca 200 adetlik homologasyon izniyle
+                  600 beygire ulaşan alev kusan canavarlar yarattığı unutulmaz beş yıl.
+                </p>
+              </div>
+
+              <div class="book-page-actions">
+                <a href="html/detay.html?id=audi-quattro-s1-e2" class="book-action-btn" id="bookLearnMore">
+                  Learn More <i class="bi bi-arrow-right"></i>
+                </a>
+                <div class="book-action-divider"></div>
+                <a href="html/araclar.html" class="book-action-btn">
+                  View All <i class="bi bi-grid"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Page: Matching Archival Photograph -->
+            <div class="book-page book-page-right">
+              <div class="book-figure-frame">
+                <img id="bookPageImg" src="assets/images/audi-quattro-s1-e2.jpg" alt="Kitap bölümü görseli" />
+              </div>
+              <div class="book-figure-caption">
+                <span id="bookFigureCaption">Şekil 1.1 — Audi Sport Quattro S1 E2, 1985</span>
+                <span id="bookPageNum">Sayfa 01 / 08</span>
+              </div>
+            </div>
+
+            <!-- 3D Turning Page Layer -->
+            <div class="book-flipper" id="bookFlipper" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <!-- Right Arrow -->
+        <button type="button" class="book-arrow-btn d-none d-lg-inline-flex" id="bookNextBtn" aria-label="Sonraki sayfa">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+
+        <!-- Mobile Arrows -->
+        <div class="book-arrow-wrap-mobile d-flex d-lg-none gap-3">
+          <button type="button" class="book-arrow-btn" onclick="document.getElementById('bookPrevBtn').click()" aria-label="Önceki sayfa">
+            <i class="bi bi-chevron-left"></i>
+          </button>
+          <button type="button" class="book-arrow-btn" onclick="document.getElementById('bookNextBtn').click()" aria-label="Sonraki sayfa">
+            <i class="bi bi-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="book-page-dots" id="bookDots" aria-label="Kitap sayfa göstergeleri"></div>
+    </section>
+
+    <!-- ======================================================================
+         ROW 6: MARGIN + THIN LINE | PLAYABLE VIDEO LEFT (2.5:1) | TEXT RIGHT
+         ====================================================================== -->
+    <section class="site-row container reveal" id="cinema-row">
+      <div class="cinema-divider-row">
+        <div class="row align-items-center g-5">
+          <!-- Left: Playable Wide Cinema Video (2.5:1 aspect ratio) -->
+          <div class="col-lg-7">
+            <div class="cinema-player-wrap">
+              <canvas id="cinemaCanvas" class="cinema-canvas" width="1000" height="400"></canvas>
+              <button type="button" class="cinema-center-play" id="cinemaCenterPlay" aria-label="Videoyu oynat">
+                <i class="bi bi-play-fill"></i>
+              </button>
+              <div class="cinema-controls">
+                <button type="button" class="cinema-ctrl-btn" id="cinemaPlayToggle" aria-label="Oynat / Duraklat">
+                  <i class="bi bi-play-fill"></i>
+                </button>
+                <button type="button" class="cinema-ctrl-btn" id="cinemaRestartBtn" aria-label="Başa sar">
+                  <i class="bi bi-arrow-counterclockwise"></i>
+                </button>
+                <div class="cinema-scrub" id="cinemaScrub" title="Zaman çubuğu">
+                  <div class="cinema-scrub-fill" id="cinemaScrubFill"></div>
+                </div>
+                <span class="cinema-time" id="cinemaTime">00:00 / 00:32</span>
+                <button type="button" class="cinema-ctrl-btn" id="cinemaMuteBtn" aria-label="Sesi aç / kapat">
+                  <i class="bi bi-volume-mute-fill"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Heading + Text + Learn More -->
+          <div class="col-lg-5">
+            <div class="eyebrow mb-2">Özel Gösterim · 32 Saniye</div>
+            <h2 class="section-heading mb-3">Analog Çağın Sesi ve Hızı</h2>
+            <p class="text-secondary mb-4">
+              Dört rotorlu Mazda 787B'nin Le Mans gecesinde yankılanan çığlığından, Grup B Quattro'nun anti-lag patlamalarına,
+              CLK GTR'ın 12 silindirli gücünden E46 M3 GTR'ın düz dişli şanzımanına kadar tüm altın çağ tek bir arşiv filminde.
+              Oynatıcıyı başlatın ve canlı telemetri akışıyla pistin nabzını hissedin.
+            </p>
+            <a href="html/tarihce.html" class="btn-apex">
+              Learn More <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ROW 7: CENTERED LOGO | TEXT | SIDE-BY-SIDE NAME + EMAIL + JOIN
+         ====================================================================== -->
+    <section class="site-row paddock-section reveal" id="paddock-club">
+      <div class="container">
+        <div class="paddock-logo">
+          <img src="assets/logo.svg" alt="APEX ARCHIVE" />
+          <span class="paddock-logo-title">APEX ARCHIVE</span>
+        </div>
+
+        <p class="section-subhead mb-0">
+          Yeni eklenen yarış efsaneleri, arşiv restorasyon notları ve sürüm güncellemelerinden ilk siz haberdar olmak için
+          Paddock Kulübü'ne katılın.
+        </p>
+
+        <form class="paddock-form" id="paddockForm" novalidate>
+          <input type="text" class="paddock-input" id="paddockName" placeholder="İsminiz" required aria-label="İsim" />
+          <input type="email" class="paddock-input" id="paddockEmail" placeholder="E-posta adresiniz" required aria-label="E-posta" />
+          <button type="submit" class="btn-apex btn-apex-solid">Join</button>
+        </form>
+        <div class="paddock-feedback" id="paddockFeedback" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       ROW 8: FOOTER (SOCIAL CIRCLES LEFT | LINKS RIGHT | COPYRIGHT BOTTOM)
+       ====================================================================== -->
+  <footer class="apex-footer">
+    <div class="container">
+      <div class="footer-top-row">
+        <!-- Left: Circular Social Media Buttons -->
+        <div class="social-circles" aria-label="Sosyal medya bağlantıları">
+          <a href="https://github.com/tunademir0116" target="_blank" rel="noopener" class="social-circle-btn" aria-label="GitHub">
+            <i class="bi bi-github"></i>
+          </a>
+          <a href="#" class="social-circle-btn" aria-label="Instagram">
+            <i class="bi bi-instagram"></i>
+          </a>
+          <a href="#" class="social-circle-btn" aria-label="YouTube">
+            <i class="bi bi-youtube"></i>
+          </a>
+          <a href="#" class="social-circle-btn" aria-label="X">
+            <i class="bi bi-twitter-x"></i>
+          </a>
+          <a href="#" class="social-circle-btn" aria-label="E-posta">
+            <i class="bi bi-envelope"></i>
+          </a>
+        </div>
+
+        <!-- Right: Standard Footer Navigation Buttons -->
+        <div class="footer-nav-links">
+          <a href="index.html">Ana Sayfa</a>
+          <a href="html/araclar.html">Araç Arşivi</a>
+          <a href="html/tarihce.html">Tarihçe</a>
+          <a href="html/surumler.html">Sürüm Notları</a>
+          <a href="https://github.com/tunademir0116" target="_blank" rel="noopener">GitHub</a>
+          <a href="#paddock-club">İletişim</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <div class="footer-copy">
+          © 2026 <strong>APEX ARCHIVE</strong> — Tüm haklar alınmıştır.
+        </div>
+        <div class="footer-credit">
+          Designed by <strong>Tuna Demir</strong>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts (Separate JS Layer) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/carousel.js"></script>
+  <script src="js/book.js"></script>
+  <script src="js/video-player.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
