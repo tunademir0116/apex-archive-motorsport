@@ -1,0 +1,299 @@
+/* ==========================================================================
+   APEX ARCHIVE — Row 5 Interactive 3D History Book Stylesheet
+   ========================================================================== */
+
+.book-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem;
+  margin-top: 2.75rem;
+  perspective: 2200px;
+}
+
+.book-arrow-btn {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.book-arrow-btn:hover:not(:disabled) {
+  background: var(--accent-red);
+  border-color: var(--accent-red);
+  color: #fff;
+  transform: scale(1.08);
+}
+
+.book-arrow-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+.book-shell {
+  position: relative;
+  width: min(100%, 880px);
+  aspect-ratio: 16 / 10;
+  min-height: 440px;
+  padding: 12px;
+  background: linear-gradient(135deg, #2a211b 0%, #1a1410 50%, #261d17 100%);
+  border: 1px solid rgba(200, 169, 107, 0.35);
+  border-radius: 6px;
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.78),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.book-spread {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  transform-style: preserve-3d;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #f2ece1;
+}
+
+/* Center spine shadow crease */
+.book-spread::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 34px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    rgba(25, 18, 12, 0.0) 0%,
+    rgba(25, 18, 12, 0.14) 38%,
+    rgba(25, 18, 12, 0.32) 50%,
+    rgba(25, 18, 12, 0.14) 62%,
+    rgba(25, 18, 12, 0.0) 100%
+  );
+  pointer-events: none;
+  z-index: 6;
+}
+
+.book-page {
+  position: relative;
+  padding: 2.4rem 2.2rem;
+  background:
+    radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.55) 0%, transparent 65%),
+    #f2ece1;
+  color: #1d1a16;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.book-page-left {
+  border-right: 1px solid rgba(35, 28, 20, 0.12);
+}
+
+.book-page-right {
+  padding: 1.8rem;
+  justify-content: center;
+  align-items: center;
+  background:
+    radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.45) 0%, transparent 65%),
+    #ece4d5;
+}
+
+.book-chapter-num {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #a32626;
+  margin-bottom: 0.5rem;
+}
+
+.book-page-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  font-weight: 700;
+  color: #191612;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.book-page-text {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: #3f3830;
+  margin-bottom: 1.4rem;
+}
+
+.book-page-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-top: auto;
+}
+
+.book-action-divider {
+  width: 100%;
+  height: 1px;
+  background: rgba(29, 26, 22, 0.24);
+  margin: 0.2rem 0;
+}
+
+.book-action-btn {
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #191612;
+  padding: 0.35rem 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.book-action-btn:hover {
+  color: var(--accent-red);
+  transform: translateX(4px);
+}
+
+.book-figure-frame {
+  width: 100%;
+  height: calc(100% - 2.6rem);
+  min-height: 220px;
+  overflow: hidden;
+  border: 1px solid rgba(25, 22, 18, 0.2);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+  background: #1a1a1a;
+}
+
+.book-figure-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.book-figure-caption {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.7rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.78rem;
+  color: #544b41;
+}
+
+/* Realistic 3D Page Flipping Sheet Overlay */
+.book-flipper {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 12;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  opacity: 0;
+}
+
+.book-flipper.flip-next {
+  right: 0;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #ded5c4 0%, #f5efe4 35%, #ebe2d3 100%);
+  box-shadow: -8px 0 28px rgba(0, 0, 0, 0.28);
+  animation: pageFlipNext 0.72s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+.book-flipper.flip-prev {
+  left: 0;
+  transform-origin: right center;
+  background: linear-gradient(270deg, #ded5c4 0%, #f5efe4 35%, #ebe2d3 100%);
+  box-shadow: 8px 0 28px rgba(0, 0, 0, 0.28);
+  animation: pageFlipPrev 0.72s cubic-bezier(0.645, 0.045, 0.355, 1) forwards;
+}
+
+@keyframes pageFlipNext {
+  0% {
+    opacity: 0.96;
+    transform: rotateY(0deg);
+  }
+  45% {
+    opacity: 1;
+    filter: brightness(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(-178deg);
+    filter: brightness(0.75);
+  }
+}
+
+@keyframes pageFlipPrev {
+  0% {
+    opacity: 0.96;
+    transform: rotateY(0deg);
+  }
+  45% {
+    opacity: 1;
+    filter: brightness(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: rotateY(178deg);
+    filter: brightness(0.75);
+  }
+}
+
+/* Soft content crossfade synced with flip */
+.book-spread.turning .book-page-left,
+.book-spread.turning .book-page-right {
+  animation: pageInkFade 0.65s ease;
+}
+
+@keyframes pageInkFade {
+  0% { opacity: 1; }
+  35% { opacity: 0.15; }
+  100% { opacity: 1; }
+}
+
+.book-page-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.4rem;
+}
+
+.book-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  padding: 0;
+  transition: var(--transition-smooth);
+}
+
+.book-dot.active {
+  width: 26px;
+  border-radius: 5px;
+  background: var(--accent-red);
+}

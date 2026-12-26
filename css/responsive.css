@@ -1,0 +1,156 @@
+/* ==========================================================================
+   APEX ARCHIVE — Responsive Layout Overrides
+   Breakpoints: 1199px, 991px, 767px, 575px
+   ========================================================================== */
+
+@media (max-width: 1199.98px) {
+  .nav-group {
+    gap: 0.25rem;
+  }
+  .nav-btn-link {
+    padding: 0.42rem 0.65rem;
+    font-size: 0.78rem;
+  }
+  .carousel-progress-wrap {
+    gap: 0.5rem;
+  }
+  .progress-label {
+    font-size: 0.66rem;
+  }
+}
+
+@media (max-width: 991.98px) {
+  :root {
+    --row-margin: 4.25rem;
+  }
+
+  .nav-group {
+    display: none;
+  }
+
+  .nav-grid {
+    grid-template-columns: 42px 1fr 42px;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .nav-brand {
+    justify-self: center;
+  }
+
+  .carousel-progress-wrap {
+    grid-template-columns: repeat(4, 1fr);
+    bottom: 1.35rem;
+  }
+
+  .book-shell {
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+
+  .book-spread {
+    grid-template-columns: 1fr;
+  }
+
+  .book-spread::after {
+    display: none;
+  }
+
+  .book-page-left {
+    border-right: none;
+    border-bottom: 1px solid rgba(35, 28, 20, 0.16);
+    padding: 1.8rem 1.5rem;
+  }
+
+  .book-page-right {
+    padding: 1.5rem;
+  }
+
+  .book-figure-frame {
+    aspect-ratio: 16 / 10;
+    height: auto;
+    min-height: 180px;
+  }
+
+  .book-flipper {
+    display: none;
+  }
+
+  .footer-copy {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --row-margin: 3.5rem;
+  }
+
+  .apex-navbar {
+    padding: 0.85rem 1.1rem;
+  }
+
+  .hero-carousel {
+    height: 82vh;
+    min-height: 540px;
+  }
+
+  .garage-row-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stage-selector-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cinema-player-wrap {
+    aspect-ratio: 16 / 9;
+  }
+
+  .book-stage {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .book-arrow-wrap-mobile {
+    display: flex;
+    gap: 1rem;
+  }
+
+  .paddock-form {
+    flex-direction: column;
+  }
+
+  .paddock-input,
+  .paddock-form .btn-apex {
+    width: 100%;
+  }
+
+  .footer-top-row,
+  .footer-bottom-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .mini-tiles-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .carousel-progress-wrap {
+    gap: 0.35rem;
+  }
+
+  .progress-label {
+    display: none;
+  }
+
+  .driver-portrait-frame {
+    width: 100%;
+    max-width: 280px;
+  }
+}
