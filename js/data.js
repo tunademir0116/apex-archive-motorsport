@@ -1,6 +1,6 @@
 /**
  * APEX ARCHIVE — Efsanevi Motorsporları Veritabanı
- * 20 Efsanevi Araç (16 Kullanıcı Talebi + 4 Bonus İkon) + Kitap Bölümleri + Sürüm Geçmişi
+ * 20 Efsanevi Araç (16 Kullanıcı Talebi + 4 Bonus İkon) + Kitap Bölümleri
  */
 
 const VEHICLES = [
@@ -692,71 +692,6 @@ const BOOK_CHAPTERS = [
     caption: 'Şekil 8.1 — BMW E46 M3 GTR, 2001',
     pageNum: 'Sayfa 08 / 08',
     vehicleId: 'bmw-e46-m3-gtr'
-  }
-];
-
-const CHANGELOG_VERSIONS = [
-  {
-    version: 'v0.1.0',
-    date: '2026-12-26',
-    title: 'Proje İskeleti ve Dosya Mimarisi',
-    highlights: [
-      'Ayrıştırılmış klasör yapısı oluşturuldu: `index.html`, `html/`, `css/`, `js/`, `assets/`.',
-      'Bootstrap 5 ızgara sistemi ve Google Fonts (Barlow Condensed, Playfair Display, Inter) entegre edildi.',
-      'Özel SVG marka logosu (`assets/logo.svg`) ve koyu karbon tasarım tokenları tanımlandı.'
-    ]
-  },
-  {
-    version: 'v0.2.0',
-    date: '2026-12-26',
-    title: '1. Satır: Menü (4+Logo+4) ve 8 Görselli Progress Bar Karosel',
-    highlights: [
-      'Ortada logo, sağda ve solda 4\'er adet navigasyon butonu bulunan responsive sabit üst menü kodlandı.',
-      'Mobil ekranlar için tam ekran kayar menü çekmecesi eklendi.',
-      '8 efsanevi aracı (E46 M3 GTR, Viper GTS-R, CLK GTR, Quattro S1 E2, Celica GT-Four ST205, 190E Evo II, Sierra RS500, Mazda 787B) sunan karosel eklendi.',
-      'Ok tuşları yerine 8 adet animasyonlu ve tıklanabilir progress bar navigation sistemi geliştirildi.'
-    ]
-  },
-  {
-    version: 'v0.3.0',
-    date: '2026-12-26',
-    title: '2–4. Satırlar: Garaj Filtre Izgarası, Pist Sahnesi ve Editoryal Vitrin',
-    highlights: [
-      '2. satırda solda 1 ana buton, sağda 5 kategori butonu ile dinamik filtrelenebilir 20 araçlık kare ikon ızgarası ve View All butonu eklendi.',
-      '3. satırda Nürburgring pist arkaplanı, solda yarış pilotu portresi, sağda araç görseli, Explore butonu ve 6 araçlık geçiş butonları oluşturuldu.',
-      '4. satırda solda büyük kare (1:1) editoryal görsel, sağda başlık, tarihçe özeti, teknik değerler ve View butonu tasarlandı.'
-    ]
-  },
-  {
-    version: 'v0.4.0',
-    date: '2026-12-26',
-    title: '5. Satır: İnteraktif 3D Sayfa Çevirmeli Tarihçe Kitabı',
-    highlights: [
-      'CSS 3D `rotateY` perspektif animasyonlu açık cilt kitap bileşeni (`css/book.css`, `js/book.js`) geliştirildi.',
-      'Sol sayfada bölüm metni, alt alta Learn More ve View All butonları arasına ince yatay çizgi yerleştirildi.',
-      'Sağ sayfada eşleşen arşiv görseli, altyazı ve kitap dışında sağ/sol ok tuşlarıyla 8 bölüm arası geçiş sağlandı.'
-    ]
-  },
-  {
-    version: 'v0.5.0',
-    date: '2026-12-26',
-    title: '6–8. Satırlar: Oynatılabilir Pist Filmi, Paddock Kulübü ve Footer',
-    highlights: [
-      '6. satırda üst boşluk ve ince yatay çizgi altında 2.5:1 geniş ekran oynatılabilir HTML5 sinema oynatıcısı (`js/video-player.js`) ve telemetri HUD eklendi.',
-      'İsteğe bağlı Web Audio motor ambiyans sentezi, oynat/duraklat, zaman çubuğu ve başa sarma kontrolleri geliştirildi.',
-      '7. satırda ortalanmış logo, yan yana isim/e-posta alanları ve Join butonu doğrulamalı olarak eklendi.',
-      '8. satırda dairesel sosyal medya ikonları, alt menü linkleri, © 2026 telif metni ve Designed by Tuna Demir imzası tamamlandı.'
-    ]
-  },
-  {
-    version: 'v1.0.0',
-    date: '2026-12-26',
-    title: 'Alt Sayfalar, 20 Araçlık Tam Veritabanı ve GitHub Yayını',
-    highlights: [
-      'Alt sayfalar (`html/araclar.html`, `html/detay.html`, `html/tarihce.html`, `html/surumler.html`) oluşturuldu.',
-      '16 kullanıcı talebi + 4 bonus motorsporları ikonu için tam Türkçe teknik özellik ve tarihçe kayıtları tamamlandı.',
-      'Tüm ekran boyutları için responsive düzenlemeler (`css/responsive.css`) doğrulandı ve GitHub sürüm etiketleriyle yayınlandı.'
-    ]
   }
 ];
 

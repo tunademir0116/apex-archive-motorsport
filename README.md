@@ -15,13 +15,13 @@ Modern, responsive ve modüler bir motorsporları tarihçe & teknik veri web sit
 ## Klasör Yapısı
 ```text
 ├── index.html          # Ana sayfa (8 satırlı yapı)
-├── html/               # Alt sayfalar (araclar, detay, tarihce, surumler)
+├── html/               # Alt sayfalar (araclar, detay, tarihce)
 ├── css/                # Ayrıştırılmış stiller (style.css, book.css, responsive.css)
 ├── js/                 # Ayrıştırılmış scriptler (data, carousel, book, video-player, main)
 ├── assets/
 │   ├── logo.svg        # Özel vektörel logo
 │   └── images/         # Yüksek çözünürlüklü araç ve pist görselleri
-├── CHANGELOG.md        # Detaylı sürüm notları (v0.1.0 – v1.0.0)
+├── CHANGELOG.md        # Detaylı sürüm notları (GitHub Releases ile senkron)
 └── README.md           # Proje dokümantasyonu
 ```
 
@@ -32,7 +32,10 @@ Modern, responsive ve modüler bir motorsporları tarihçe & teknik veri web sit
 > **Not:** İstemde geçen "ford celica gt four st205" → **Toyota Celica GT-Four ST205**, "Toyota gt one s020" → **Toyota GT-One (TS020)** ve "mazda 727b" → **Mazda 787B** olarak gerçek motorsporları adlarıyla işlenmiştir.
 
 ## Sürüm Geçmişi
-Detaylı maddeler için [CHANGELOG.md](CHANGELOG.md) dosyasına veya site içindeki `html/surumler.html` sayfasına göz atabilirsiniz.
+Sürüm takibi web sitesi üzerinden değil, doğrudan **GitHub Releases** üzerinden yapılır:
+https://github.com/tunademir0116/apex-archive-motorsport/releases
+
+Özet kayıtlar için [CHANGELOG.md](CHANGELOG.md) dosyasına bakabilirsiniz.
 
 ## Tasarım & Geliştirme
 **Tuna Demir** · © 2026 APEX ARCHIVE

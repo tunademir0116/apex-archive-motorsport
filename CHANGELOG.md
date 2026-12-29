@@ -1,6 +1,14 @@
 # CHANGELOG — APEX ARCHIVE
 
-Projenin başlangıçtan `v1.0.0` sürümüne kadar oluşturulan tüm sürümler ve yapılan değişiklikler aşağıda maddeler halinde listelenmiştir.
+Projenin başlangıçtan itibaren oluşturulan tüm sürümleri ve yapılan değişiklikler aşağıda ve **GitHub Releases** sayfasında (`https://github.com/tunademir0116/apex-archive-motorsport/releases`) maddeler halinde takip edilir.
+
+## [v1.1.0] - 2026-12-29 — Sürüm Takibinin GitHub Releases'e Taşınması
+- Web sitesi içindeki sürüm takip sayfası (`html/surumler.html`) kaldırıldı.
+- Üst menüdeki ve mobil çekmecedeki `Sürümler` bağlantısı tüm sayfalarda `Pist` (`#track-showcase`) bağlantısıyla değiştirilerek `4 + Logo + 4` menü dengesi korundu.
+- Footer bölümündeki `Sürüm Notları` bağlantısı kaldırılıp `Pist` ve doğrudan depo bağlantısıyla (`GitHub`) güncellendi.
+- `js/data.js` içindeki `CHANGELOG_VERSIONS` dizisi ve `css/style.css` içindeki kullanılmayan `.version-card` / `.version-tag` stilleri temizlendi.
+- Paddock Kulübü (7. satır) davet metni sürüm referansı olmadan güncellendi.
+- `README.md` sürüm takibi bağlantısı doğrudan GitHub Releases sayfasına yönlendirildi.
 
 ## [v1.0.0] - 2026-12-26 — Alt Sayfalar, 20 Araçlık Tam Veritabanı ve GitHub Yayını
 - Alt sayfalar oluşturuldu: `html/araclar.html`, `html/detay.html`, `html/tarihce.html`, `html/surumler.html`.
